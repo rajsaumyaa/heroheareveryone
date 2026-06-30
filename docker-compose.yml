@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=development
+      # Optional: Supply credentials to run in live Firestore / Gemini mode
+      # - GEMINI_API_KEY=your_gemini_key_here
+      # - FIREBASE_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
+    volumes:
+      - ./backend/src/data:/app/src/data
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: always
